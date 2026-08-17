@@ -13,7 +13,7 @@
       <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
       <description><![CDATA[Primeira versão pública do Thermal.]]></description>
-      <enclosure url="https://github.com/victorzsh/Thermal/releases/download/v0.1.0/Thermal-0.1.0.dmg" length="3222336" type="application/octet-stream" sparkle:edSignature="+V9HPNKXwvPZcNWAE+fa231958Gmy69Mgj1Y7taUCJV5sPZye/e3x6UXZVkbR2aPPiiV8vdSZc1o3qxKJWc/Dg==" />
+      <enclosure url="https://github.com/victorzsh/Thermal/releases/download/v0.1.0/Thermal-0.1.0.dmg" length="3222384" type="application/octet-stream" sparkle:edSignature="ldfyY0k7zcklNwN7y2ReP+uaHQ6jc095tOQ6y9KwF4usPeuHphReSEEIskb5/U2pR2spYWalh1Ob1UzZzBcwDw==" />
     </item>
   </channel>
 </rss>
