@@ -1,0 +1,4 @@
+module CThermal {
+    header "include/thermal_core.h"
+    export *
+}

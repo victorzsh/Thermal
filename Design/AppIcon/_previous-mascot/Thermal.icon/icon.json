@@ -1,0 +1,40 @@
+{
+  "fill" : {
+    "solid" : "display-p3:0.02740,0.02740,0.04795,1.00000"
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "image-name" : "accent.svg",
+          "name" : "accent",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              0,
+              17.25
+            ]
+          }
+        },
+        {
+          "image-name" : "glyph.svg",
+          "name" : "glyph"
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.5
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : "shared"
+  }
+}

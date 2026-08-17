@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head><style>
+  body { margin:0; background:#222; display:flex; gap:24px; align-items:center; justify-content:center; height:100vh; }
+  .stack { position:relative; width:512px; height:512px; border-radius:112px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+  .stack img { position:absolute; inset:0; width:100%; height:100%; }
+  .small { width:64px; height:64px; border-radius:14px; }
+  .tiny { width:32px; height:32px; border-radius:7px; }
+  .row { display:flex; flex-direction:column; gap:16px; align-items:center; }
+  p { color:#aaa; font:12px -apple-system; margin:0; }
+</style></head>
+<body>
+  <div class="row">
+    <div class="stack">
+      <img src="background.svg"><img src="glyph.svg"><img src="accent.svg">
+    </div>
+    <p>1024pt (shown at 512)</p>
+  </div>
+  <div class="row">
+    <div class="stack small">
+      <img src="background.svg"><img src="glyph.svg"><img src="accent.svg">
+    </div>
+    <p>at 64pt</p>
+  </div>
+  <div class="row">
+    <div class="stack tiny">
+      <img src="background.svg"><img src="glyph.svg"><img src="accent.svg">
+    </div>
+    <p>at 32pt</p>
+  </div>
+</body>
+</html>

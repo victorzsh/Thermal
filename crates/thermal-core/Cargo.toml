@@ -1,0 +1,20 @@
+[package]
+name = "thermal-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "thermal_core"
+crate-type = ["staticlib", "rlib"]
+
+[[bin]]
+name = "thermal-probe"
+path = "src/bin/probe.rs"
+
+[dependencies]
+libc = "0.2"
+plist = { version = "1", default-features = false }
+
+[build-dependencies]
+cc = "1"

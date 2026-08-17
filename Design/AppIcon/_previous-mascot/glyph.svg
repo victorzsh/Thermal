@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Thermal's mascot body: a round white spirit with a blue neon rim. -->
+  <defs>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect x="282" y="322" width="460" height="470" rx="200" ry="220"
+        fill="none" stroke="#3B5BFF" stroke-width="30" filter="url(#glow)"/>
+  <rect x="282" y="322" width="460" height="470" rx="200" ry="220"
+        fill="#FFFFFF" stroke="#3B5BFF" stroke-width="14"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Thermal's mascot face: calm, content. -->
+  <rect x="436" y="500" width="46" height="15" rx="7.5" fill="#14141A"/>
+  <rect x="542" y="500" width="46" height="15" rx="7.5" fill="#14141A"/>
+  <path d="M 460 560 C 484 586 540 586 564 560"
+        fill="none" stroke="#14141A" stroke-width="15" stroke-linecap="round"/>
+</svg>
