@@ -1,4 +1,9 @@
 import Image from "next/image";
+// Imported rather than referenced by path: a string src is emitted verbatim,
+// which drops the /Thermal basePath the GitHub Pages build needs. Importing
+// also carries the intrinsic dimensions, so they can't drift from the file.
+import menubarShot from "@/assets/thermal-menubar.webp";
+import overviewShot from "@/assets/thermal-overview.webp";
 import { Gauge } from "@/components/Gauge";
 import { Comparison } from "@/components/Comparison";
 import {
@@ -122,10 +127,8 @@ export default function Home() {
           <figure>
             <div className="overflow-hidden rounded-xl ring-1 ring-white/10 shadow-2xl shadow-black/60">
               <Image
-                src="/thermal-overview.png"
+                src={overviewShot}
                 alt="Thermal's Overview tab: CPU, memory and disk with history, CPU temperature, load, swap and listening ports, above a list of running development processes with their CPU and memory."
-                width={2452}
-                height={1420}
                 priority
                 quality={92}
                 sizes="(max-width: 1152px) 100vw, 1152px"
@@ -207,10 +210,8 @@ export default function Home() {
             <figure className="justify-self-center lg:justify-self-end">
               <div className="overflow-hidden rounded-xl ring-1 ring-white/10 shadow-2xl shadow-black/60">
                 <Image
-                  src="/thermal-menubar.png"
+                  src={menubarShot}
                   alt="Thermal's menu bar popover: CPU and memory percentages in the menu bar, and a panel with CPU and memory history, CPU temperature, counts of simulators, TCP ports and free disk, a list of the heaviest processes, and actions to open the window, free up memory, shut down all simulators and quit."
-                  width={734}
-                  height={1012}
                   quality={92}
                   sizes="(max-width: 1024px) 90vw, 380px"
                   className="h-auto w-full max-w-[380px]"

@@ -11,7 +11,6 @@ export const metadata: Metadata = {
       "See the iOS simulators, listening ports and dev processes still running on your Mac — and what they cost.",
     type: "website",
   },
-  icons: { icon: "/icon.svg" },
 };
 
 export default function RootLayout({
