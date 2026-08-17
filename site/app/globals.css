@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* Palette taken from the app's own icon (Design/AppIcon/Thermal.icon):
+   the near-black plate it sits on, and the blue→amber→red heat gradient
+   of the gauge. Nothing here is invented — the site and the app share a
+   source of truth. */
+@theme {
+  --color-ink: #08080b;
+  --color-ink-raised: #0e0e13;
+  --color-ink-line: #1c1c24;
+
+  --color-fg: #ededf0;
+  --color-fg-muted: #8a8a99;
+  --color-fg-faint: #5b5b68;
+
+  --color-heat-cold: #2749e8;
+  --color-heat-cool: #3c86ff;
+  --color-heat-warm: #ffa51f;
+  --color-heat-hot: #ff3b30;
+
+  /* The app is SwiftUI/AppKit — on a Mac this resolves to the very same SF
+     the app draws itself in, and costs no webfont round-trip. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+    system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-fg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Numbers are the product's argument, so they get tabular alignment
+   everywhere rather than only in tables. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

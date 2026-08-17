@@ -25,6 +25,12 @@ let package = Package(
                 .unsafeFlags([
                     "-L\(rustLibDir)",
                     "-lthermal_core",
+                    // SwiftPM only adds @loader_path, which resolves inside
+                    // .build/release (where it copies Sparkle.framework next to
+                    // the binary) but not in the assembled bundle, where the
+                    // framework lives in Contents/Frameworks.
+                    "-Xlinker", "-rpath",
+                    "-Xlinker", "@executable_path/../Frameworks",
                 ])
             ]
         ),

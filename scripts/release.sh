@@ -85,7 +85,15 @@ git -C "$ROOT" tag "$TAG"
 git -C "$ROOT" push origin main "$TAG"
 
 echo "==> Creating GitHub release $TAG"
-gh release create "$TAG" "$DMG" "$APPCAST" \
+# A second copy under a stable name. `releases/latest/download/Thermal.dmg`
+# then keeps working across releases, which the website's download button
+# relies on — a versioned filename under /latest/ 404s the moment the next
+# release ships. The versioned copy stays because the appcast enclosure
+# pins it per tag, and Sparkle must fetch exactly the file it signed.
+STABLE_DMG="$ROOT/build/Thermal.dmg"
+cp "$DMG" "$STABLE_DMG"
+
+gh release create "$TAG" "$DMG" "$STABLE_DMG" "$APPCAST" \
     --repo "$REPO" \
     --title "Thermal $VERSION" \
     --notes "$NOTES"
