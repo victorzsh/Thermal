@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Gauge } from "@/components/Gauge";
 import { Comparison } from "@/components/Comparison";
 import {
@@ -115,6 +116,30 @@ export default function Home() {
           </p>
         </section>
 
+        {/* The app itself. Given room to breathe rather than shrunk into a
+            column — it is the most convincing thing on the page. */}
+        <section className="mx-auto max-w-6xl px-6 pb-24">
+          <figure>
+            <div className="overflow-hidden rounded-xl ring-1 ring-white/10 shadow-2xl shadow-black/60">
+              <Image
+                src="/thermal-overview.png"
+                alt="Thermal's Overview tab: CPU, memory and disk with history, CPU temperature, load, swap and listening ports, above a list of running development processes with their CPU and memory."
+                width={2452}
+                height={1420}
+                priority
+                quality={92}
+                sizes="(max-width: 1152px) 100vw, 1152px"
+                className="h-auto w-full"
+              />
+            </div>
+            <figcaption className="mt-4 text-[0.8rem] leading-relaxed text-fg-faint">
+              The Overview tab. Everything above is one sweep of the machine —
+              the dev processes at the bottom are the ones you meant to close
+              hours ago.
+            </figcaption>
+          </figure>
+        </section>
+
         {/* Headline numbers */}
         <section className="border-y border-ink-line bg-ink-raised/40">
           <div className="mx-auto grid max-w-5xl grid-cols-1 divide-y divide-ink-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
@@ -156,6 +181,43 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </section>
+
+        {/* Menu bar */}
+        <section className="border-t border-ink-line">
+          <div className="mx-auto grid max-w-5xl items-center gap-12 px-6 py-24 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-fg-faint">
+                Without the window
+              </p>
+              <h2 className="mt-3 text-balance text-2xl font-medium tracking-tight sm:text-[1.75rem]">
+                Most of the time it&rsquo;s two numbers in the menu bar.
+              </h2>
+              <p className="mt-4 text-pretty text-[0.95rem] leading-relaxed text-fg-muted">
+                CPU and memory sit next to the clock. Open the popover for
+                temperature, what&rsquo;s using the machine most, and how many
+                simulators and ports are still up.
+              </p>
+              <p className="mt-4 text-pretty text-[0.95rem] leading-relaxed text-fg-muted">
+                Freeing memory, shutting every simulator down, and quitting are
+                all one click from here.
+              </p>
+            </div>
+
+            <figure className="justify-self-center lg:justify-self-end">
+              <div className="overflow-hidden rounded-xl ring-1 ring-white/10 shadow-2xl shadow-black/60">
+                <Image
+                  src="/thermal-menubar.png"
+                  alt="Thermal's menu bar popover: CPU and memory percentages in the menu bar, and a panel with CPU and memory history, CPU temperature, counts of simulators, TCP ports and free disk, a list of the heaviest processes, and actions to open the window, free up memory, shut down all simulators and quit."
+                  width={734}
+                  height={1012}
+                  quality={92}
+                  sizes="(max-width: 1024px) 90vw, 380px"
+                  className="h-auto w-full max-w-[380px]"
+                />
+              </div>
+            </figure>
+          </div>
         </section>
 
         {/* Comparison */}
@@ -239,11 +301,10 @@ export default function Home() {
             </div>
 
             <p className="mt-4 max-w-2xl text-[0.8rem] leading-relaxed text-fg-faint">
-              Activity Monitor is the only alternative given numbers here,
-              because it is the only one installed on every Mac and so the only
-              one that could be measured on equal footing. iStat Menus, Stats and
-              CleanMyMac were not benchmarked, and inventing figures for them
-              would be worse than leaving the row empty.
+              Activity Monitor is the only alternative with numbers here — it
+              ships on every Mac, so it was the one that could be measured side
+              by side. iStat Menus, Stats and CleanMyMac weren&rsquo;t
+              benchmarked, so they get no figures.
             </p>
           </div>
 
@@ -330,9 +391,9 @@ export default function Home() {
               </div>
             </dl>
             <p className="mt-5 text-[0.8rem] leading-relaxed text-fg-faint">
-              Your machine will differ. The collection core is in the repository,
-              and so is the instrumentation — the numbers above are reproducible
-              rather than claimed.
+              Your machine will differ. The collection core and its
+              instrumentation are both in the repository, so you can run this
+              yourself.
             </p>
           </div>
         </section>
